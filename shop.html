@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop handmade ceramics, tableware, candles and botanicals at Citra & Co.">
+  <title>Shop | Citra & Co.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            citrus: "#F58A2A",
+            mist: "#EEF0F1",
+            sand: "#F3F0EB",
+            ink: "#292724",
+            peach: "#F2B99F"
+          },
+          fontFamily: {
+            serif: ["Georgia", "serif"],
+            sans: ["Arial", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</head>
+<body class="bg-white text-ink font-sans">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Citra and Co home">
+      <span class="brand-mark">C&</span><span class="brand-name">CITRA<br>& CO.</span>
+    </a>
+    <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="index.html">HOME</a>
+      <a class="active" href="shop.html">SHOP</a>
+      <a href="index.html#collections">COLLECTIONS</a>
+      <a href="index.html#journal">JOURNAL</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="studio.html">STUDIO</a>
+    </nav>
+    <div class="header-actions">
+      <a class="book-link" href="studio.html">BOOK A VISIT</a>
+      <button class="bag-button" id="openBagButton" aria-label="Open shopping bag">● BAG (<span data-bag-count>0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="shop-hero">
+      <div class="shop-hero-copy">
+        <p class="eyebrow">HOME / <span>SHOP</span></p>
+        <h1>THE SHOP<br><span>MADE BY HAND</span></h1>
+        <p>Vases, tableware, candles and dried botanicals — every piece is made in<br class="desktop-break"> small batches in our Kandy studio.</p>
+        <div class="shipping-note">● FREE SHIPPING OVER $80</div>
+      </div>
+      <div class="hero-still-life" aria-hidden="true">
+        <span class="hero-orange-slice">◉</span><span class="hero-vase"></span><span class="hero-white-vase"></span><span class="hero-orange">●</span>
+      </div>
+    </section>
+
+    <section class="shop-toolbar" aria-label="Product filters">
+      <div class="filter-row" id="categoryFilters">
+        <button class="filter-button selected" data-category="All">ALL <span>12</span></button>
+        <button class="filter-button" data-category="Vases">VASES <span>3</span></button>
+        <button class="filter-button" data-category="Tableware">TABLEWARE <span>3</span></button>
+        <button class="filter-button" data-category="Candles">CANDLES <span>2</span></button>
+        <button class="filter-button" data-category="Botanicals">BOTANICALS <span>3</span></button>
+        <button class="filter-button" data-category="Sets">SETS <span>1</span></button>
+      </div>
+      <div class="search-sort">
+        <label class="sr-only" for="productSearch">Search products</label>
+        <input id="productSearch" type="search" placeholder="Search vases, candles...">
+        <label class="sort-label" for="sortProducts">SORT</label>
+        <select id="sortProducts" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="low-high">Price: low to high</option>
+          <option value="high-low">Price: high to low</option>
+          <option value="name">Name: A to Z</option>
+          <option value="rating">Top rated</option>
+        </select>
+      </div>
+      <div class="toolbar-bottom">
+        <label class="price-control" for="maxPrice">MAX PRICE <input id="maxPrice" type="range" min="10" max="100" value="100" step="1"><strong id="maxPriceValue">$100</strong></label>
+        <label class="wishlist-only"><input id="wishlistOnly" type="checkbox"> WISHLIST ONLY (<span id="wishlistCount">0</span>)</label>
+        <span class="result-count" id="resultCount" aria-live="polite">12 OF 12 PIECES</span>
+      </div>
+    </section>
+
+    <section class="product-section">
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+      <p id="emptyState" class="empty-state" hidden>No pieces match your filters. Try changing your search.</p>
+    </section>
+
+    <section class="studio-promo">
+      <div class="promo-copy">
+        <p class="eyebrow">STUDIO SECONDS</p>
+        <h2>LITTLE FLAWS, LOWER PRICES</h2>
+        <p>Pieces with tiny glaze marks are sold at the studio for up to 40% off. Book a visit to<br class="desktop-break"> browse them in person.</p>
+        <a href="studio.html" class="light-button">BOOK A VISIT</a>
+      </div>
+      <div class="promo-orange" aria-hidden="true">🍊</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 CITRA & CO. — HANDMADE WITH WARMTH</span>
+    <div><a href="shop.html">SHOP</a><a href="studio.html">STUDIO</a><a href="#">INSTAGRAM</a><a href="#">PRIVACY</a></div>
+  </footer>
+
+  <div class="drawer-backdrop" id="bagBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2>Shopping bag</h2></div><button id="closeBagButton" class="close-button" aria-label="Close bag">×</button></div>
+    <div id="bagItems" class="bag-items"></div>
+    <div class="shipping-progress"><p id="shippingMessage">You are $80 away from free shipping.</p><div><span id="shippingProgress"></span></div></div>
+    <div class="bag-total"><span>Subtotal</span><strong id="bagSubtotal">$0.00</strong></div>
+    <button id="checkoutButton" class="checkout-button">CHECKOUT</button>
+    <p class="drawer-small">Your bag is saved on this device.</p>
+  </aside>
+
+  <div class="modal-backdrop" id="quickViewBackdrop"></div>
+  <section class="quick-view" id="quickView" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle" aria-hidden="true">
+    <button class="close-button modal-close" id="closeQuickView" aria-label="Close quick view">×</button>
+    <div id="quickViewContent"></div>
+  </section>
+</body>
+</html>
