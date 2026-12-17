@@ -1195,3 +1195,2162 @@ body {
         align-items: flex-start;
     }
 }
+
+
+/* Citra & Co. shared styles — custom CSS only; Tailwind utilities are used in the HTML. */
+
+/* ==============================
+   1. ROOT VARIABLES
+============================== */
+
+:root {
+    --citrus: #f58a2a;
+    --mist: #eef0f1;
+    --sand: #f3f0eb;
+    --ink: #292724;
+    --muted: #8c8983;
+    --line: #e7e5e1;
+}
+
+/* ==============================
+   2. GLOBAL STYLES
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ==============================
+   3. HEADER
+============================== */
+
+.site-header {
+    height: 88px;
+    padding: 0 max(5%, calc((100% - 1380px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    position: relative;
+    z-index: 5;
+    border-bottom: 1px solid #f0efec;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 130px;
+}
+
+.brand-mark {
+    background: var(--citrus);
+    color: #fff;
+    font: italic 17px Georgia;
+    padding: 12px 14px;
+}
+
+.brand-name {
+    font: 11px Georgia;
+    letter-spacing: 2px;
+    line-height: 1.35;
+}
+
+.main-nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.main-nav a,
+.book-link,
+.site-footer,
+.bag-button {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    color: #77736e;
+}
+
+.main-nav a.active,
+.main-nav a:hover {
+    color: var(--citrus);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.bag-button {
+    border: 1px solid #edc69f;
+    border-radius: 25px;
+    padding: 8px 13px;
+    background: #fff;
+    color: var(--citrus);
+    cursor: pointer;
+}
+
+.mobile-menu-button {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 24px;
+}
+
+/* ==============================
+   4. SHOP HERO
+============================== */
+
+.shop-hero {
+    min-height: 225px;
+    background: var(--sand);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px max(5%, calc((100% - 1380px) / 2));
+    overflow: hidden;
+    position: relative;
+}
+
+.shop-hero-copy {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #a09a91;
+    margin: 0 0 15px;
+}
+
+.eyebrow span {
+    color: var(--citrus);
+}
+
+.shop-hero h1 {
+    font: bold 29px/1.22 Georgia, serif;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
+}
+
+.shop-hero h1 span {
+    color: var(--citrus);
+}
+
+.shop-hero-copy > p:not(.eyebrow) {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #858078;
+    margin: 0 0 14px;
+}
+
+.shipping-note {
+    display: inline-block;
+    background: #fff;
+    padding: 8px 11px;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    color: var(--citrus);
+    font-weight: bold;
+}
+
+/* Hero decorative objects */
+
+.hero-still-life {
+    width: 43%;
+    height: 190px;
+    position: relative;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 22px;
+}
+
+.hero-white-vase {
+    width: 86px;
+    height: 94px;
+    border-radius: 48% 48% 42% 42%;
+    background: linear-gradient(110deg, #fff, #e8e6e2);
+    box-shadow: 0 15px 20px #bdb9b044;
+}
+
+.hero-vase {
+    width: 48px;
+    height: 78px;
+    background: linear-gradient(90deg, #f7c4ae, #edaa8e);
+    border-radius: 9px 9px 12px 12px;
+    position: relative;
+}
+
+.hero-vase::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 48px;
+    background: #d9b88e;
+    top: -47px;
+    left: 14px;
+    transform: rotate(-7deg);
+    border-radius: 5px;
+}
+
+.hero-orange {
+    font-size: 35px;
+    color: #ed7e17;
+    text-shadow: 0 8px 10px #d7c5ad;
+}
+
+.hero-orange-slice {
+    position: absolute;
+    right: 0;
+    top: 5px;
+    color: var(--citrus);
+    font-size: 52px;
+    text-shadow: 0 3px 5px #d7c5ad;
+}
+
+/* ==============================
+   5. SHOP TOOLBAR
+============================== */
+
+.shop-toolbar {
+    padding: 18px max(5%, calc((100% - 1380px) / 2));
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px 20px;
+}
+
+.filter-row {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.filter-button {
+    border: 0;
+    background: #f0f1f1;
+    color: #85827d;
+    padding: 9px 12px;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.filter-button span {
+    color: #aaa;
+    margin-left: 3px;
+}
+
+.filter-button.selected,
+.filter-button:hover {
+    background: var(--citrus);
+    color: white;
+}
+
+.search-sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-sort input {
+    width: 185px;
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    font-size: 10px;
+    outline-color: var(--citrus);
+}
+
+.sort-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #999;
+}
+
+.search-sort select {
+    border: 1px solid var(--line);
+    padding: 9px 8px;
+    font-size: 10px;
+    background: #fff;
+    min-width: 115px;
+}
+
+.toolbar-bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.price-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #999;
+}
+
+.price-control input {
+    accent-color: var(--citrus);
+    width: 145px;
+}
+
+.price-control strong {
+    color: var(--citrus);
+    font-size: 10px;
+    letter-spacing: 0;
+}
+
+.wishlist-only,
+.result-count {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    color: #999;
+}
+
+.wishlist-only {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.wishlist-only input {
+    accent-color: var(--citrus);
+}
+
+/* ==============================
+   6. PRODUCT GRID
+============================== */
+
+.product-section {
+    padding: 27px max(5%, calc((100% - 1380px) / 2)) 35px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.product-card {
+    border: 1px solid #e9e9e7;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #fff;
+    min-width: 0;
+    box-shadow: 0 2px 5px #00000005;
+}
+
+.product-visual {
+    height: 165px;
+    background: var(--mist);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-visual .object {
+    font-size: 76px;
+    filter: drop-shadow(0 12px 8px #8d877533);
+    line-height: 1;
+}
+
+.product-visual .object.small {
+    font-size: 62px;
+}
+
+.product-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #fff;
+    padding: 5px 7px;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #888;
+}
+
+.wishlist-button {
+    position: absolute;
+    right: 10px;
+    top: 9px;
+    width: 25px;
+    height: 25px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #d6a06c;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.wishlist-button.active {
+    color: #e66d48;
+}
+
+.product-info {
+    padding: 13px 14px 12px;
+}
+
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.rating {
+    color: var(--citrus);
+    letter-spacing: 0;
+}
+
+.product-info h3 {
+    font: 16px Georgia, serif;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+}
+
+.product-info p {
+    font-size: 10px;
+    line-height: 1.55;
+    color: #88857f;
+    margin: 0;
+    min-height: 31px;
+}
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.product-price {
+    font: italic bold 16px Georgia;
+    color: var(--citrus);
+}
+
+.product-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.small-action {
+    border: 0;
+    background: #f8e5d3;
+    color: #bf793e;
+    padding: 7px 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.small-action.add {
+    background: var(--citrus);
+    color: #fff;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 55px 10px;
+    color: #888;
+}
+
+/* ==============================
+   7. STUDIO PROMO
+============================== */
+
+.studio-promo {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    min-height: 165px;
+    background: #ffa044;
+}
+
+.promo-copy {
+    padding: 28px max(5%, calc((100% - 1380px) / 2));
+    color: #fff;
+}
+
+.promo-copy .eyebrow {
+    color: #fff;
+}
+
+.promo-copy h2 {
+    font: bold 23px Georgia;
+    letter-spacing: 2px;
+    margin: 0 0 10px;
+}
+
+.promo-copy p:not(.eyebrow) {
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.light-button {
+    display: inline-block;
+    background: #fff;
+    color: #c77a37;
+    padding: 10px 16px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+.promo-orange {
+    background: var(--mist);
+    display: grid;
+    place-items: center;
+    font-size: 75px;
+}
+
+/* ==============================
+   8. FOOTER
+============================== */
+
+.site-footer {
+    padding: 20px max(5%, calc((100% - 1380px) / 2));
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 9px;
+}
+
+.site-footer div {
+    display: flex;
+    gap: 20px;
+}
+
+/* ==============================
+   9. SHOPPING BAG DRAWER
+============================== */
+
+.drawer-backdrop,
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: #17151277;
+    z-index: 20;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s;
+}
+
+.drawer-backdrop.open,
+.modal-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.bag-drawer {
+    position: fixed;
+    z-index: 21;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: min(420px, 92vw);
+    background: #fff;
+    padding: 25px;
+    transform: translateX(105%);
+    transition: 0.25s;
+    display: flex;
+    flex-direction: column;
+}
+
+.bag-drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 15px;
+}
+
+.drawer-heading h2 {
+    font: 25px Georgia;
+    margin: 0;
+}
+
+.close-button {
+    border: 0;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #777;
+}
+
+.bag-items {
+    overflow: auto;
+    flex: 1;
+    padding: 12px 0;
+}
+
+.bag-line {
+    display: grid;
+    grid-template-columns: 55px 1fr auto;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+}
+
+.bag-thumb {
+    height: 55px;
+    background: var(--mist);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.bag-line h4 {
+    font: 14px Georgia;
+    margin: 0 0 5px;
+}
+
+.bag-line p {
+    font-size: 11px;
+    color: #999;
+    margin: 0;
+}
+
+.quantity-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 7px;
+}
+
+.quantity-controls button {
+    border: 1px solid var(--line);
+    background: #fff;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+
+.remove-item {
+    border: 0;
+    background: none;
+    color: #b66;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.shipping-progress {
+    font-size: 11px;
+    color: #888;
+}
+
+.shipping-progress > div {
+    height: 5px;
+    background: #eee;
+    margin-top: 8px;
+}
+
+.shipping-progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--citrus);
+}
+
+.bag-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 0;
+    font-size: 14px;
+}
+
+.checkout-button {
+    background: var(--citrus);
+    color: #fff;
+    border: 0;
+    padding: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.drawer-small {
+    text-align: center;
+    color: #aaa;
+    font-size: 10px;
+}
+
+/* ==============================
+   10. QUICK VIEW MODAL
+============================== */
+
+.modal-backdrop {
+    z-index: 30;
+}
+
+.quick-view {
+    position: fixed;
+    z-index: 31;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -45%) scale(0.96);
+    width: min(650px, 92vw);
+    max-height: 90vh;
+    overflow: auto;
+    background: #fff;
+    padding: 28px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+}
+
+.quick-view.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    right: 15px;
+    top: 8px;
+}
+
+.quick-view-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.quick-view-art {
+    min-height: 260px;
+    background: var(--mist);
+    display: grid;
+    place-items: center;
+    font-size: 110px;
+}
+
+.quick-view h2 {
+    font: 25px Georgia;
+    margin: 10px 0;
+}
+
+.quick-view p {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.quick-view .product-price {
+    display: block;
+    margin: 15px 0;
+}
+
+.quick-quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.quick-quantity button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--line);
+    background: white;
+    cursor: pointer;
+}
+
+.quick-add {
+    background: var(--citrus);
+    color: #fff;
+    border: 0;
+    padding: 12px 18px;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+/* ==============================
+   11. TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        padding: 0 4%;
+        height: 76px;
+    }
+
+    .main-nav {
+        gap: 13px;
+    }
+
+    .main-nav a,
+    .book-link {
+        font-size: 9px;
+    }
+
+    .shop-hero,
+    .shop-toolbar,
+    .product-section {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .product-grid {
+        gap: 12px;
+    }
+
+    .product-visual {
+        height: 145px;
+    }
+
+    .product-info h3 {
+        font-size: 14px;
+    }
+
+    .search-sort input {
+        width: 150px;
+    }
+}
+
+/* ==============================
+   12. MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 680px) {
+
+    .site-header {
+        height: 70px;
+    }
+
+    .mobile-menu-button {
+        display: block;
+        margin-left: auto;
+        margin-right: 12px;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 18px 5%;
+        box-shadow: 0 8px 12px #00000010;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .book-link {
+        display: none;
+    }
+
+    .brand {
+        min-width: auto;
+    }
+
+    .shop-hero {
+        min-height: 230px;
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+    .shop-hero h1 {
+        font-size: 25px;
+    }
+
+    .hero-still-life {
+        position: absolute;
+        right: -20px;
+        bottom: 0;
+        width: 48%;
+        opacity: 0.65;
+        transform: scale(0.8);
+        transform-origin: bottom right;
+    }
+
+    .desktop-break {
+        display: none;
+    }
+
+    .shop-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .search-sort {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+    }
+
+    .search-sort input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .toolbar-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .wishlist-only {
+        margin-left: 0;
+    }
+
+    .result-count {
+        margin-left: auto;
+    }
+
+    .price-control {
+        width: 100%;
+    }
+
+    .price-control input {
+        flex: 1;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .product-visual {
+        height: 125px;
+    }
+
+    .product-visual .object {
+        font-size: 58px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-info h3 {
+        font-size: 12px;
+    }
+
+    .product-info p {
+        font-size: 9px;
+        min-height: 42px;
+    }
+
+    .product-meta {
+        font-size: 7px;
+    }
+
+    .product-bottom {
+        align-items: flex-start;
+        gap: 5px;
+        flex-direction: column;
+    }
+
+    .product-actions {
+        width: 100%;
+    }
+
+    .small-action {
+        flex: 1;
+    }
+
+    .studio-promo {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-copy {
+        padding: 25px 5%;
+    }
+
+    .promo-copy h2 {
+        font-size: 19px;
+    }
+
+    .promo-orange {
+        min-height: 100px;
+    }
+
+    .site-footer {
+        padding: 18px 5%;
+        font-size: 8px;
+    }
+
+    .site-footer div {
+        gap: 12px;
+    }
+
+    .quick-view-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-view-art {
+        min-height: 150px;
+        font-size: 75px;
+    }
+}
+
+/* ==============================
+   13. SMALL MOBILE
+============================== */
+
+@media (max-width: 390px) {
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-visual {
+        height: 170px;
+    }
+
+    .product-bottom {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .filter-button {
+        padding: 8px;
+    }
+
+    .bag-button {
+        font-size: 9px;
+        padding: 7px 9px;
+    }
+}
+
+
+/* ==========================================
+   CITRA & CO. SHARED STYLES
+   Header, Footer and Shopping Bag
+========================================== */
+
+/* ROOT VARIABLES */
+
+:root {
+    --citrus: #f58a2a;
+    --mist: #eef0f1;
+    --sand: #f3f0eb;
+    --ink: #292724;
+    --muted: #8c8983;
+    --line: #e7e5e1;
+}
+
+/* GLOBAL STYLES */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.site-header {
+    height: 88px;
+    padding: 0 max(5%, calc((100% - 1380px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    position: relative;
+    z-index: 5;
+    border-bottom: 1px solid #f0efec;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 130px;
+}
+
+.brand-mark {
+    background: var(--citrus);
+    color: #fff;
+    font: italic 17px Georgia;
+    padding: 12px 14px;
+}
+
+.brand-name {
+    font: 11px Georgia;
+    letter-spacing: 2px;
+    line-height: 1.35;
+}
+
+/* NAVIGATION */
+
+.main-nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.main-nav a,
+.book-link,
+.site-footer,
+.bag-button {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    color: #77736e;
+}
+
+.main-nav a.active,
+.main-nav a:hover {
+    color: var(--citrus);
+}
+
+/* HEADER ACTIONS */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.bag-button {
+    border: 1px solid #edc69f;
+    border-radius: 25px;
+    padding: 8px 13px;
+    background: #fff;
+    color: var(--citrus);
+    cursor: pointer;
+}
+
+.mobile-menu-button {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 24px;
+}
+
+/* EYEBROW */
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #a09a91;
+    margin: 0 0 9px;
+}
+
+.eyebrow span {
+    color: var(--citrus);
+}
+
+/* FOOTER */
+
+.site-footer {
+    padding: 20px max(5%, calc((100% - 1380px) / 2));
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 9px;
+}
+
+.site-footer div {
+    display: flex;
+    gap: 20px;
+}
+
+/* ==========================================
+   SHOPPING BAG DRAWER
+========================================== */
+
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: #17151277;
+    z-index: 20;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s;
+}
+
+.drawer-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.bag-drawer {
+    position: fixed;
+    z-index: 21;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: min(420px, 92vw);
+    background: #fff;
+    padding: 25px;
+    transform: translateX(105%);
+    transition: 0.25s;
+    display: flex;
+    flex-direction: column;
+}
+
+.bag-drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 15px;
+}
+
+.drawer-heading h2 {
+    font: 25px Georgia;
+    margin: 0;
+}
+
+.close-button {
+    border: 0;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #777;
+}
+
+.bag-items {
+    overflow: auto;
+    flex: 1;
+    padding: 12px 0;
+}
+
+.bag-line {
+    display: grid;
+    grid-template-columns: 55px 1fr auto;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+}
+
+.bag-thumb {
+    height: 55px;
+    background: var(--mist);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.bag-line h4 {
+    font: 14px Georgia;
+    margin: 0 0 5px;
+}
+
+.bag-line p {
+    font-size: 11px;
+    color: #999;
+    margin: 0;
+}
+
+/* QUANTITY CONTROLS */
+
+.quantity-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 7px;
+}
+
+.quantity-controls button {
+    border: 1px solid var(--line);
+    background: #fff;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+
+.remove-item {
+    border: 0;
+    background: none;
+    color: #b66;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* SHIPPING PROGRESS */
+
+.shipping-progress {
+    font-size: 11px;
+    color: #888;
+}
+
+.shipping-progress > div {
+    height: 5px;
+    background: #eee;
+    margin-top: 8px;
+}
+
+.shipping-progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--citrus);
+}
+
+/* BAG TOTAL AND CHECKOUT */
+
+.bag-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 0;
+    font-size: 14px;
+}
+
+.checkout-button {
+    background: var(--citrus);
+    color: #fff;
+    border: 0;
+    padding: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.drawer-small {
+    text-align: center;
+    color: #aaa;
+    font-size: 10px;
+}
+
+.empty-state,
+.no-bookings {
+    text-align: center;
+    padding: 25px 10px;
+    color: #999;
+    font-size: 11px;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        padding: 0 4%;
+    }
+
+    .main-nav {
+        gap: 13px;
+    }
+
+    .main-nav a,
+    .book-link {
+        font-size: 9px;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 680px) {
+
+    .site-header {
+        height: 70px;
+        padding: 0 4%;
+    }
+
+    .mobile-menu-button {
+        display: block;
+        margin-left: auto;
+        margin-right: 12px;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 18px 5%;
+        box-shadow: 0 8px 12px #00000010;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .book-link {
+        display: none;
+    }
+
+    .brand {
+        min-width: auto;
+    }
+
+    .site-footer {
+        padding: 18px 5%;
+        font-size: 8px;
+    }
+
+    .site-footer div {
+        gap: 12px;
+    }
+}
+
+/* ==========================================
+   STUDIO PAGE LAYOUT
+========================================== */
+
+/* STUDIO HERO */
+
+.studio-hero {
+    background: var(--sand);
+    padding: 35px max(5%, calc((100% - 1380px) / 2));
+    display: grid;
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: 45px;
+    align-items: center;
+    min-height: 335px;
+}
+
+.studio-hero h1 {
+    font: bold 29px/1.25 Georgia, serif;
+    letter-spacing: 2px;
+    margin: 0 0 14px;
+}
+
+.studio-hero h1 span {
+    color: var(--citrus);
+}
+
+.studio-hero-copy > p:not(.eyebrow) {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #858078;
+    margin: 0 0 20px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* HERO BUTTONS */
+
+.orange-button,
+.outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 19px;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    border: 1px solid var(--citrus);
+}
+
+.orange-button {
+    background: var(--citrus);
+    color: #fff;
+}
+
+.outline-button {
+    background: transparent;
+    color: var(--citrus);
+}
+
+/* ==========================================
+   OPENING HOURS CARD
+========================================== */
+
+.hours-card {
+    background: #fff;
+    padding: 22px 24px;
+    box-shadow: 0 8px 25px #0000000b;
+}
+
+.hours-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.hours-heading h2,
+.saved-heading h2 {
+    font: bold 15px Georgia;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.status-pill {
+    background: #fff5eb;
+    color: #d98536;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 8px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.status-pill.is-open {
+    background: #edf6ed;
+    color: #538653;
+}
+
+.today-hours {
+    font-size: 9px;
+    color: #aaa;
+    margin: 9px 0 12px;
+}
+
+.hours-list > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0efed;
+    font-size: 10px;
+    color: #888;
+}
+
+.hours-list > div.today {
+    color: var(--citrus);
+    font-weight: bold;
+}
+
+.today-tag {
+    font-size: 8px;
+    background: #fff0e1;
+    padding: 2px 5px;
+    margin-left: 6px;
+}
+
+.studio-address {
+    font-size: 9px;
+    color: #aaa;
+    margin: 14px 0 0;
+}
+
+.studio-address a {
+    color: var(--citrus);
+}
+
+/* ==========================================
+   EXPERIENCE SECTION
+========================================== */
+
+.experience-section {
+    padding: 38px max(5%, calc((100% - 1380px) / 2)) 40px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.section-heading h2,
+.faq-intro h2 {
+    font: bold 15px Georgia;
+    letter-spacing: 1.4px;
+    margin: 0;
+}
+
+.section-heading h2 span,
+.faq-intro h2 span {
+    color: var(--citrus);
+}
+
+.section-heading > p {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #aaa;
+}
+
+/* EXPERIENCE CARDS */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.experience-card {
+    text-align: left;
+    background: #fff;
+    border: 1px solid #e9e7e4;
+    border-radius: 4px;
+    padding: 20px 18px;
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.experience-card:hover,
+.experience-card.selected {
+    border-color: var(--citrus);
+    box-shadow: 0 8px 20px #d88b3a20;
+    transform: translateY(-2px);
+}
+
+.experience-card strong {
+    font: bold 17px Georgia;
+    color: #d98748;
+    margin: 7px 0;
+}
+
+.experience-kicker {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #aaa;
+}
+
+.experience-description {
+    font-size: 10px;
+    color: #999;
+    line-height: 1.5;
+    min-height: 30px;
+}
+
+.experience-price {
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-top: 12px;
+}
+
+/* ==========================================
+   BOOKING LAYOUT
+========================================== */
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: stretch;
+}
+
+/* BOOKING FORM */
+
+.booking-panel {
+    background: var(--mist);
+    padding: 35px max(8%, calc((100vw - 1380px) / 2));
+    padding-right: 8%;
+}
+
+.booking-panel h2 {
+    font: bold 19px Georgia;
+    letter-spacing: 1.5px;
+    margin: 0 0 8px;
+}
+
+.form-intro {
+    font-size: 10px;
+    color: #999;
+    margin: 0 0 25px;
+}
+
+/* FORM ROW */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 17px;
+    min-width: 0;
+}
+
+.form-field label,
+.notes-label {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #999;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* FORM INPUTS */
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    border: 1px solid #e4e5e5;
+    background: #fff;
+    padding: 10px;
+    font-size: 11px;
+    color: #555;
+    outline-color: var(--citrus);
+    border-radius: 0;
+}
+
+.form-field textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.form-field input.invalid,
+.form-field select.invalid {
+    border-color: #d56b5b;
+}
+
+/* FIELD ERRORS */
+
+.field-error {
+    font-size: 9px;
+    color: #c65c4e;
+    min-height: 12px;
+    margin-top: 4px;
+}
+
+/* NOTES */
+
+.notes-label {
+    display: flex;
+    justify-content: space-between;
+}
+
+.notes-label span {
+    font-weight: normal;
+    letter-spacing: 0;
+}
+
+/* BOOKING SUBMIT */
+
+.booking-submit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 1px;
+}
+
+.booking-submit-row p {
+    font-size: 10px;
+    color: #888;
+}
+
+.booking-submit-row strong {
+    color: var(--citrus);
+    font-size: 13px;
+}
+
+.booking-submit-row .orange-button {
+    border: 0;
+}
+
+/* FORM MESSAGE */
+
+.form-message {
+    font-size: 10px;
+    color: #47834d;
+    min-height: 13px;
+    margin: 10px 0 0;
+}
+
+.form-message.error {
+    color: #c65c4e;
+}
+
+/* ==========================================
+   SAVED BOOKINGS
+========================================== */
+
+.saved-bookings {
+    padding: 38px max(8%, calc((100vw - 1380px) / 2));
+    padding-left: 8%;
+    position: relative;
+    min-height: 390px;
+}
+
+.saved-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.saved-heading span {
+    background: var(--citrus);
+    color: #fff;
+    padding: 4px 8px;
+    font-size: 9px;
+}
+
+.bookings-list {
+    position: relative;
+    z-index: 1;
+}
+
+.booking-entry {
+    border: 1px solid #eee;
+    padding: 13px;
+    margin-bottom: 10px;
+}
+
+.booking-entry-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.booking-entry h3 {
+    font: 14px Georgia;
+    margin: 0 0 6px;
+}
+
+.booking-entry p {
+    font-size: 10px;
+    color: #999;
+    margin: 4px 0;
+}
+
+.cancel-booking {
+    border: 1px solid #e7b18a;
+    background: #fff;
+    color: #c47a43;
+    font-size: 8px;
+    letter-spacing: 1px;
+    padding: 6px 8px;
+    cursor: pointer;
+    height: max-content;
+}
+
+/* BOTANICAL DECORATION */
+
+.botanical-drawing {
+    position: absolute;
+    right: 18%;
+    bottom: 45px;
+    color: #e9a05e;
+    font: 100px Georgia;
+    transform: rotate(-12deg);
+    opacity: 0.9;
+}
+
+/* ==========================================
+   FAQ SECTION
+========================================== */
+
+.faq-section {
+    padding: 40px max(5%, calc((100% - 1380px) / 2));
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr;
+    gap: 45px;
+}
+
+.faq-intro p {
+    font-size: 10px;
+    line-height: 1.7;
+    color: #999;
+    max-width: 260px;
+}
+
+.text-link {
+    border: 0;
+    border-bottom: 1px solid var(--citrus);
+    background: none;
+    color: #c77d42;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    padding: 0 0 5px;
+    cursor: pointer;
+}
+
+/* FAQ ITEMS */
+
+.faq-item {
+    border-top: 1px solid #e9e7e4;
+}
+
+.faq-item:last-child {
+    border-bottom: 1px solid #e9e7e4;
+}
+
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    background: #fff;
+    border: 0;
+    padding: 17px 0;
+    font: bold 11px Georgia;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+
+.faq-question span {
+    border: 1px solid #edc69f;
+    border-radius: 50%;
+    width: 21px;
+    height: 21px;
+    display: grid;
+    place-items: center;
+    color: #d58c4f;
+    font: 14px Arial;
+}
+
+.faq-answer {
+    padding: 0 35px 15px 0;
+}
+
+.faq-answer p {
+    font-size: 10px;
+    line-height: 1.7;
+    color: #999;
+    margin: 0;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE - STUDIO
+========================================== */
+
+@media (max-width: 900px) {
+
+    .studio-hero,
+    .experience-section,
+    .faq-section {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .studio-hero {
+        gap: 25px;
+    }
+
+    .booking-panel {
+        padding: 30px 5%;
+    }
+
+    .saved-bookings {
+        padding: 35px 5%;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE - STUDIO
+========================================== */
+
+@media (max-width: 680px) {
+
+    .studio-hero {
+        grid-template-columns: 1fr;
+        padding-top: 28px;
+        padding-bottom: 28px;
+        gap: 25px;
+    }
+
+    .studio-hero h1 {
+        font-size: 24px;
+    }
+
+    .desktop-break {
+        display: none;
+    }
+
+    .hours-card {
+        padding: 18px;
+    }
+
+    .experience-section {
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-card {
+        min-height: 120px;
+    }
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-panel {
+        padding: 28px 5%;
+    }
+
+    .saved-bookings {
+        padding: 28px 5%;
+        min-height: 200px;
+    }
+
+    .botanical-drawing {
+        right: 10%;
+        bottom: 5px;
+        font-size: 65px;
+    }
+
+    .faq-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+    .faq-intro p {
+        max-width: none;
+    }
+
+    .booking-submit-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .booking-submit-row .orange-button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 420px) {
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .hours-heading h2 {
+        font-size: 13px;
+    }
+}
+
+
+/* Mobile Menu Button */
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #292724;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 767px) {
+
+    .navbar {
+        position: relative;
+        flex-wrap: wrap;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    #mobile-menu {
+        display: none;
+        width: 100%;
+    }
+
+    #mobile-menu.show {
+        display: block;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 0;
+    }
+
+    .nav-actions {
+        display: none;
+    }
+
+}
+.product-visual {
+  position: relative;
+}
+
+.wishlist-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  cursor: pointer;
+}
